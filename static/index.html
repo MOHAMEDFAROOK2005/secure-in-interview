@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVE Live Viewer - Final</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <h1>CVE List</h1>
+
+        <div class="card">
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="filter-cve-id">CVE ID</label>
+                    <input type="text" id="filter-cve-id" placeholder="e.g. CVE-2023-23397">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-start-date">Start Date</label>
+                    <input type="date" id="filter-start-date">
+                </div>
+                <div class="filter-group">
+                    <label for="filter-end-date">End Date</label>
+                    <input type="date" id="filter-end-date">
+                </div>
+                <div class="filter-group" style="justify-content: flex-end; align-items: flex-end;">
+                    <button class="btn" id="filter-btn" onclick="fetchData()">Filter Results</button>
+                </div>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                * Date range must be within 120 days (NVD API 2.0 Policy).
+            </p>
+
+            <div id="total-records" style="margin-bottom: 1rem; font-weight: 600; color: var(--text-secondary);">
+                Total Records: 0
+            </div>
+
+            <div class="table-container">
+                <table id="cve-table">
+                    <thead>
+                        <tr>
+                            <th>CVE ID</th>
+                            <th>IDENTIFIER</th>
+                            <th>PUBLISHED DATE</th>
+                            <th>LAST MODIFIED DATE</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cve-body">
+                        <!-- Loaded by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <div class="results-per-page">
+                    <label for="results-per-page">Results per page:</label>
+                    <select id="results-per-page" onchange="changeLimit()">
+                        <option value="10">10</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </select>
+                </div>
+                <div class="page-controls">
+                    <button class="btn" id="prev-btn" onclick="prevPage()" disabled>Previous</button>
+                    <span id="page-info" style="align-self: center; margin: 0 1rem;">Page 1</span>
+                    <button class="btn" id="next-btn" onclick="nextPage()">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
